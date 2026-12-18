@@ -1,0 +1,27 @@
+# Never commit real project data or generated output
+*.ap19
+*.zap19
+*.ap18
+*.zap18
+export/
+exports/
+out/
+md_out/
+output_real/
+*.log
+__pycache__/
+*.pyc
+bin/
+obj/
+.vs/
+*.dll
+
+# Added for open-source release
+*.db
+*.sqlite
+*.sqlite3
+tia_gui_settings.json
+*.zip
+._*
+__MACOSX/
+.DS_Store

@@ -1,0 +1,841 @@
+{
+  "comment": "Frozen tia2md 0.4.4 sample catalog (core fields). Used to verify --catalog-full.",
+  "count": 32,
+  "tags": [
+    {
+      "tag_id": "PLC_1:DB_Machine1.Cut_Count",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Cut_Count",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Cut_Count (optimized, symbolic only)",
+      "datatype": "DInt",
+      "comment": "Cuts since reset",
+      "start_value": null,
+      "read_by_networks": [
+        "FC_Machine1_Step#N1"
+      ],
+      "written_by_networks": [
+        "FC_Machine1_Step#N1"
+      ],
+      "read_by_blocks": [
+        "FC_Machine1_Step"
+      ],
+      "written_by_blocks": [
+        "FC_Machine1_Step"
+      ],
+      "access_methods": [
+        "assignment",
+        "expression"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1.Fault_Code",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Fault_Code",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Fault_Code (optimized, symbolic only)",
+      "datatype": "Word",
+      "comment": "101 = home timeout, 102 = drive not ready during cut",
+      "start_value": "16#0",
+      "read_by_networks": [],
+      "written_by_networks": [
+        "FB_Machine1_Seq#N3",
+        "FC_Machine1_Step#N1",
+        "FC_Machine1_Step#N2"
+      ],
+      "read_by_blocks": [],
+      "written_by_blocks": [
+        "FB_Machine1_Seq",
+        "FC_Machine1_Step"
+      ],
+      "access_methods": [
+        "assignment",
+        "box_output"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1.Last_Step",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Last_Step",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Last_Step (optimized, symbolic only)",
+      "datatype": "Int",
+      "comment": "Step reported by FC_Machine1_Step",
+      "start_value": null,
+      "read_by_networks": [],
+      "written_by_networks": [
+        "FB_Machine1_Seq#N4"
+      ],
+      "read_by_blocks": [],
+      "written_by_blocks": [
+        "FB_Machine1_Seq"
+      ],
+      "access_methods": [
+        "call_output"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1.Seq_Fault",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Seq_Fault",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Seq_Fault (optimized, symbolic only)",
+      "datatype": "Bool",
+      "comment": "Sequence fault latched",
+      "start_value": null,
+      "read_by_networks": [
+        "FB_Machine1_Seq#N1",
+        "FB_Machine1_Seq#N3"
+      ],
+      "written_by_networks": [
+        "FC_Machine1_Step#N1",
+        "FC_Machine1_Step#N2"
+      ],
+      "read_by_blocks": [
+        "FB_Machine1_Seq"
+      ],
+      "written_by_blocks": [
+        "FC_Machine1_Step"
+      ],
+      "access_methods": [
+        "assignment",
+        "contact"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1.Seq_Ready",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Seq_Ready",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Seq_Ready (optimized, symbolic only)",
+      "datatype": "Bool",
+      "comment": "Machine 1 permissives OK",
+      "start_value": null,
+      "read_by_networks": [
+        "FB_Machine1_Seq#N2",
+        "FC_Machine1_Step#N1"
+      ],
+      "written_by_networks": [
+        "FB_Machine1_Seq#N1"
+      ],
+      "read_by_blocks": [
+        "FB_Machine1_Seq",
+        "FC_Machine1_Step"
+      ],
+      "written_by_blocks": [
+        "FB_Machine1_Seq"
+      ],
+      "access_methods": [
+        "coil",
+        "contact",
+        "expression"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1.Seq_Step",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Seq_Step",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Seq_Step (optimized, symbolic only)",
+      "datatype": "Int",
+      "comment": "Sequence step: 0 idle, 10 cutting, 20 return to home",
+      "start_value": "0",
+      "read_by_networks": [
+        "FC_Machine1_Step#N1",
+        "FC_Machine1_Step#N2"
+      ],
+      "written_by_networks": [
+        "FC_Machine1_Step#N1",
+        "FC_Machine1_Step#N2"
+      ],
+      "read_by_blocks": [
+        "FC_Machine1_Step"
+      ],
+      "written_by_blocks": [
+        "FC_Machine1_Step"
+      ],
+      "access_methods": [
+        "assignment",
+        "expression"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1.Step_Time_ms",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Step_Time_ms",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Step_Time_ms (optimized, symbolic only)",
+      "datatype": "DInt",
+      "comment": "Time in current step, ms",
+      "start_value": null,
+      "read_by_networks": [
+        "FC_Machine1_Step#N2"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FC_Machine1_Step"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "expression"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1.Timeouts",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Timeouts",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Timeouts (optimized, symbolic only)",
+      "datatype": "\"UDT_Machine1Timeouts\"",
+      "comment": "Sequence timeouts",
+      "start_value": null,
+      "read_by_networks": [],
+      "written_by_networks": [],
+      "read_by_blocks": [],
+      "written_by_blocks": [],
+      "access_methods": [],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1.Timeouts.Cut_Timeout_ms",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Timeouts.Cut_Timeout_ms",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Timeouts.Cut_Timeout_ms (optimized, symbolic only)",
+      "datatype": "DInt",
+      "comment": "Max time for cut stroke",
+      "start_value": "2000",
+      "read_by_networks": [],
+      "written_by_networks": [],
+      "read_by_blocks": [],
+      "written_by_blocks": [],
+      "access_methods": [],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1.Timeouts.Home_Timeout_ms",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1.Timeouts.Home_Timeout_ms",
+      "container": "DB_Machine1",
+      "address": "\"DB_Machine1\".Timeouts.Home_Timeout_ms (optimized, symbolic only)",
+      "datatype": "DInt",
+      "comment": "Max time to return home",
+      "start_value": "5000",
+      "read_by_networks": [
+        "FC_Machine1_Step#N2"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FC_Machine1_Step"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "expression"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1Recipe.Active",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1Recipe.Active",
+      "container": "DB_Machine1Recipe",
+      "address": "\"DB_Machine1Recipe\".Active (optimized, symbolic only)",
+      "datatype": "\"UDT_Machine1Timeouts\"",
+      "comment": "Active timeout set",
+      "start_value": null,
+      "read_by_networks": [],
+      "written_by_networks": [],
+      "read_by_blocks": [],
+      "written_by_blocks": [],
+      "access_methods": [],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1Recipe",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1Recipe.xml",
+      "source_sha256": "1beca660a2c0563c0da300cf750e2107a13abd474a25fb9dd8350067a430559d"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1Recipe.Active.Cut_Timeout_ms",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1Recipe.Active.Cut_Timeout_ms",
+      "container": "DB_Machine1Recipe",
+      "address": "\"DB_Machine1Recipe\".Active.Cut_Timeout_ms (optimized, symbolic only)",
+      "datatype": "DInt",
+      "comment": "Max time for cut stroke",
+      "start_value": "2000",
+      "read_by_networks": [],
+      "written_by_networks": [],
+      "read_by_blocks": [],
+      "written_by_blocks": [],
+      "access_methods": [],
+      "note": "expanded from UDT UDT_Machine1Timeouts (PLC_1/udt/UDT_Machine1Timeouts)",
+      "defined_in_doc": "PLC_1/block/DB_Machine1Recipe",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1Recipe.xml",
+      "source_sha256": "1beca660a2c0563c0da300cf750e2107a13abd474a25fb9dd8350067a430559d"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1Recipe.Active.Home_Timeout_ms",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1Recipe.Active.Home_Timeout_ms",
+      "container": "DB_Machine1Recipe",
+      "address": "\"DB_Machine1Recipe\".Active.Home_Timeout_ms (optimized, symbolic only)",
+      "datatype": "DInt",
+      "comment": "Max time for knife to return home",
+      "start_value": "5000",
+      "read_by_networks": [],
+      "written_by_networks": [],
+      "read_by_blocks": [],
+      "written_by_blocks": [],
+      "access_methods": [],
+      "note": "expanded from UDT UDT_Machine1Timeouts (PLC_1/udt/UDT_Machine1Timeouts)",
+      "defined_in_doc": "PLC_1/block/DB_Machine1Recipe",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1Recipe.xml",
+      "source_sha256": "1beca660a2c0563c0da300cf750e2107a13abd474a25fb9dd8350067a430559d"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1Recipe.Active.Limits",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1Recipe.Active.Limits",
+      "container": "DB_Machine1Recipe",
+      "address": "\"DB_Machine1Recipe\".Active.Limits (optimized, symbolic only)",
+      "datatype": "Struct",
+      "comment": "Plausibility limits",
+      "start_value": null,
+      "read_by_networks": [],
+      "written_by_networks": [],
+      "read_by_blocks": [],
+      "written_by_blocks": [],
+      "access_methods": [],
+      "note": "expanded from UDT UDT_Machine1Timeouts (PLC_1/udt/UDT_Machine1Timeouts)",
+      "defined_in_doc": "PLC_1/block/DB_Machine1Recipe",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1Recipe.xml",
+      "source_sha256": "1beca660a2c0563c0da300cf750e2107a13abd474a25fb9dd8350067a430559d"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1Recipe.Active.Limits.Min_Speed_mpm",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1Recipe.Active.Limits.Min_Speed_mpm",
+      "container": "DB_Machine1Recipe",
+      "address": "\"DB_Machine1Recipe\".Active.Limits.Min_Speed_mpm (optimized, symbolic only)",
+      "datatype": "Int",
+      "comment": "Below this speed the watchdog is suppressed",
+      "start_value": "5",
+      "read_by_networks": [],
+      "written_by_networks": [],
+      "read_by_blocks": [],
+      "written_by_blocks": [],
+      "access_methods": [],
+      "note": "expanded from UDT UDT_Machine1Timeouts (PLC_1/udt/UDT_Machine1Timeouts)",
+      "defined_in_doc": "PLC_1/block/DB_Machine1Recipe",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1Recipe.xml",
+      "source_sha256": "1beca660a2c0563c0da300cf750e2107a13abd474a25fb9dd8350067a430559d"
+    },
+    {
+      "tag_id": "PLC_1:DB_Machine1Recipe.Recipe_No",
+      "cpu": "PLC_1",
+      "kind": "db_member",
+      "name": "DB_Machine1Recipe.Recipe_No",
+      "container": "DB_Machine1Recipe",
+      "address": "\"DB_Machine1Recipe\".Recipe_No (optimized, symbolic only)",
+      "datatype": "Int",
+      "comment": "Active recipe number",
+      "start_value": "1",
+      "read_by_networks": [],
+      "written_by_networks": [],
+      "read_by_blocks": [],
+      "written_by_blocks": [],
+      "access_methods": [],
+      "note": null,
+      "defined_in_doc": "PLC_1/block/DB_Machine1Recipe",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1Recipe.xml",
+      "source_sha256": "1beca660a2c0563c0da300cf750e2107a13abd474a25fb9dd8350067a430559d"
+    },
+    {
+      "tag_id": "PLC_1:Demo_Pump_Fault",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Demo_Pump_Fault",
+      "container": "Demo_IO",
+      "address": "%M30.0",
+      "datatype": "Bool",
+      "comment": "Demo pump fault flag",
+      "start_value": null,
+      "read_by_networks": [
+        "FC_Demo_Pump_Start#N1",
+        "FC_Demo_Pump_Start#N4"
+      ],
+      "written_by_networks": [
+        "FC_Demo_Pump_Start#N1"
+      ],
+      "read_by_blocks": [
+        "FC_Demo_Pump_Start"
+      ],
+      "written_by_blocks": [
+        "FC_Demo_Pump_Start"
+      ],
+      "access_methods": [
+        "expression",
+        "stl"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/Demo_IO",
+      "source_path": "PLC_1/PLC tags/Demo_IO.xml",
+      "source_sha256": "a3b37aeab83d534039dacd529482b696c5444aafd835388d3a39154f16fc66b6"
+    },
+    {
+      "tag_id": "PLC_1:Demo_Pump_Run",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Demo_Pump_Run",
+      "container": "Demo_IO",
+      "address": "%Q30.0",
+      "datatype": "Bool",
+      "comment": "Demo pump run command",
+      "start_value": null,
+      "read_by_networks": [
+        "FC_Demo_Pump_Start#N1",
+        "FC_Demo_Pump_Start#N2",
+        "FC_Demo_Pump_Start#N3",
+        "FC_Demo_Pump_Start#N4"
+      ],
+      "written_by_networks": [
+        "FC_Demo_Pump_Start#N1"
+      ],
+      "read_by_blocks": [
+        "FC_Demo_Pump_Start"
+      ],
+      "written_by_blocks": [
+        "FC_Demo_Pump_Start"
+      ],
+      "access_methods": [
+        "call_input",
+        "contact",
+        "expression",
+        "stl"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/Demo_IO",
+      "source_path": "PLC_1/PLC tags/Demo_IO.xml",
+      "source_sha256": "a3b37aeab83d534039dacd529482b696c5444aafd835388d3a39154f16fc66b6"
+    },
+    {
+      "tag_id": "PLC_1:Demo_Pump_Start_PB",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Demo_Pump_Start_PB",
+      "container": "Demo_IO",
+      "address": "%I30.0",
+      "datatype": "Bool",
+      "comment": "Demo pump start pushbutton",
+      "start_value": null,
+      "read_by_networks": [
+        "FC_Demo_Pump_Start#N1"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FC_Demo_Pump_Start"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "stl"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/Demo_IO",
+      "source_path": "PLC_1/PLC tags/Demo_IO.xml",
+      "source_sha256": "a3b37aeab83d534039dacd529482b696c5444aafd835388d3a39154f16fc66b6"
+    },
+    {
+      "tag_id": "PLC_1:Demo_Pump_Starts",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Demo_Pump_Starts",
+      "container": "Demo_IO",
+      "address": "%MW32",
+      "datatype": "Int",
+      "comment": "Demo pump start counter",
+      "start_value": null,
+      "read_by_networks": [
+        "FC_Demo_Pump_Start#N1"
+      ],
+      "written_by_networks": [
+        "FC_Demo_Pump_Start#N1"
+      ],
+      "read_by_blocks": [
+        "FC_Demo_Pump_Start"
+      ],
+      "written_by_blocks": [
+        "FC_Demo_Pump_Start"
+      ],
+      "access_methods": [
+        "stl"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/Demo_IO",
+      "source_path": "PLC_1/PLC tags/Demo_IO.xml",
+      "source_sha256": "a3b37aeab83d534039dacd529482b696c5444aafd835388d3a39154f16fc66b6"
+    },
+    {
+      "tag_id": "PLC_1:Demo_Pump_Stop_PB",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Demo_Pump_Stop_PB",
+      "container": "Demo_IO",
+      "address": "%I30.1",
+      "datatype": "Bool",
+      "comment": "Demo pump stop pushbutton (NC)",
+      "start_value": null,
+      "read_by_networks": [
+        "FC_Demo_Pump_Start#N1"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FC_Demo_Pump_Start"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "stl"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/Demo_IO",
+      "source_path": "PLC_1/PLC tags/Demo_IO.xml",
+      "source_sha256": "a3b37aeab83d534039dacd529482b696c5444aafd835388d3a39154f16fc66b6"
+    },
+    {
+      "tag_id": "PLC_1:EStop_Chain_OK",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "EStop_Chain_OK",
+      "container": "IO_1",
+      "address": "%I0.0",
+      "datatype": "Bool",
+      "comment": "Exit section E-stop chain healthy (monitor only)",
+      "start_value": null,
+      "read_by_networks": [
+        "FB_Machine1_Seq#N2"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FB_Machine1_Seq"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "contact"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/IO_1",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717"
+    },
+    {
+      "tag_id": "PLC_1:Machine1_Cut_Cmd",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Machine1_Cut_Cmd",
+      "container": "IO_1",
+      "address": "%Q20.1",
+      "datatype": "Bool",
+      "comment": "Cut command to machine 1 drive",
+      "start_value": null,
+      "read_by_networks": [],
+      "written_by_networks": [
+        "FC_Machine1_Step#N1"
+      ],
+      "read_by_blocks": [],
+      "written_by_blocks": [
+        "FC_Machine1_Step"
+      ],
+      "access_methods": [
+        "assignment"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/IO_1",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717"
+    },
+    {
+      "tag_id": "PLC_1:Machine1_Cut_Request",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Machine1_Cut_Request",
+      "container": "IO_1",
+      "address": "%I10.2",
+      "datatype": "Bool",
+      "comment": "Cut request from flying-cut length logic",
+      "start_value": null,
+      "read_by_networks": [
+        "FC_Machine1_Step#N1"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FC_Machine1_Step"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "expression"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/IO_1",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717"
+    },
+    {
+      "tag_id": "PLC_1:Machine1_Drive_Enable",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Machine1_Drive_Enable",
+      "container": "IO_1",
+      "address": "%Q20.0",
+      "datatype": "Bool",
+      "comment": "Enable command to machine 1 drive",
+      "start_value": null,
+      "read_by_networks": [],
+      "written_by_networks": [
+        "FB_Machine1_Seq#N2"
+      ],
+      "read_by_blocks": [],
+      "written_by_blocks": [
+        "FB_Machine1_Seq"
+      ],
+      "access_methods": [
+        "coil"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/IO_1",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717"
+    },
+    {
+      "tag_id": "PLC_1:Machine1_Drive_Ready",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Machine1_Drive_Ready",
+      "container": "IO_1",
+      "address": "%I10.1",
+      "datatype": "Bool",
+      "comment": "Machine 1 drive ready / no drive fault",
+      "start_value": null,
+      "read_by_networks": [
+        "FB_Machine1_Seq#N1",
+        "FC_Machine1_Step#N2"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FB_Machine1_Seq",
+        "FC_Machine1_Step"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "contact",
+        "expression"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/IO_1",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717"
+    },
+    {
+      "tag_id": "PLC_1:Machine1_Fault_Lamp",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Machine1_Fault_Lamp",
+      "container": "IO_1",
+      "address": "%Q20.2",
+      "datatype": "Bool",
+      "comment": "Machine 1 fault lamp at operator desk",
+      "start_value": null,
+      "read_by_networks": [],
+      "written_by_networks": [
+        "FB_Machine1_Seq#N3"
+      ],
+      "read_by_blocks": [],
+      "written_by_blocks": [
+        "FB_Machine1_Seq"
+      ],
+      "access_methods": [
+        "coil"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/IO_1",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717"
+    },
+    {
+      "tag_id": "PLC_1:Machine1_Fault_Reset_PB",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Machine1_Fault_Reset_PB",
+      "container": "IO_1",
+      "address": "%I10.3",
+      "datatype": "Bool",
+      "comment": "Operator desk fault reset pushbutton",
+      "start_value": null,
+      "read_by_networks": [
+        "FB_Machine1_Seq#N4"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FB_Machine1_Seq"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "call_input"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/IO_1",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717"
+    },
+    {
+      "tag_id": "PLC_1:Machine1_Home_Prox",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Machine1_Home_Prox",
+      "container": "IO_1",
+      "address": "%I10.0",
+      "datatype": "Bool",
+      "comment": "Machine 1 tool at home position (prox, 1 = home)",
+      "start_value": null,
+      "read_by_networks": [
+        "FB_Machine1_Seq#N1",
+        "FC_Machine1_Step#N1"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FB_Machine1_Seq",
+        "FC_Machine1_Step"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "contact",
+        "expression"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/IO_1",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717"
+    },
+    {
+      "tag_id": "PLC_1:Strip_Speed_mpm",
+      "cpu": "PLC_1",
+      "kind": "global_tag",
+      "name": "Strip_Speed_mpm",
+      "container": "IO_1",
+      "address": "%IW100",
+      "datatype": "Int",
+      "comment": "Exit strip speed, m/min",
+      "start_value": null,
+      "read_by_networks": [],
+      "written_by_networks": [],
+      "read_by_blocks": [],
+      "written_by_blocks": [],
+      "access_methods": [],
+      "note": null,
+      "defined_in_doc": "PLC_1/tagtable/IO_1",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717"
+    },
+    {
+      "tag_id": "PLC_2:Machine2_Perm_Out",
+      "cpu": "PLC_2",
+      "kind": "global_tag",
+      "name": "Machine2_Perm_Out",
+      "container": "IO_2",
+      "address": "%Q8.0",
+      "datatype": "Bool",
+      "comment": "Machine 2 run permissive output",
+      "start_value": null,
+      "read_by_networks": [],
+      "written_by_networks": [
+        "FC_Machine2_Perm#N1"
+      ],
+      "read_by_blocks": [],
+      "written_by_blocks": [
+        "FC_Machine2_Perm"
+      ],
+      "access_methods": [
+        "coil"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_2/tagtable/IO_2",
+      "source_path": "PLC_2/PLC tags/IO_2.xml",
+      "source_sha256": "49d3f36e8742e5d15f564dc6e597509a3c743ee73472236858f1c064ba181c60"
+    },
+    {
+      "tag_id": "PLC_2:Machine2_Ready",
+      "cpu": "PLC_2",
+      "kind": "global_tag",
+      "name": "Machine2_Ready",
+      "container": "IO_2",
+      "address": "%I4.0",
+      "datatype": "Bool",
+      "comment": "Machine 2 drive ready",
+      "start_value": null,
+      "read_by_networks": [
+        "FC_Machine2_Perm#N1"
+      ],
+      "written_by_networks": [],
+      "read_by_blocks": [
+        "FC_Machine2_Perm"
+      ],
+      "written_by_blocks": [],
+      "access_methods": [
+        "contact"
+      ],
+      "note": null,
+      "defined_in_doc": "PLC_2/tagtable/IO_2",
+      "source_path": "PLC_2/PLC tags/IO_2.xml",
+      "source_sha256": "49d3f36e8742e5d15f564dc6e597509a3c743ee73472236858f1c064ba181c60"
+    }
+  ]
+}

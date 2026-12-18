@@ -1,0 +1,29 @@
+# asset_map.yaml - USER-MAINTAINED. tia2md never guesses asset membership.
+# Copy this file to <export_root>/asset_map.yaml (picked up automatically) or
+# pass --asset-map <path>. Patterns are case-sensitive shell globs (* ? [..]).
+#   cpus:   CPU folder names this asset lives on (empty/omitted = any CPU)
+#   blocks: block-name patterns -> linked block docs and all their networks
+#   tags:   tag patterns; global tags by name, DB members as DBName.Member.Sub
+# Supported YAML subset: mappings, "- " lists, [flow, lists], quoted/plain
+# scalars, # comments. No anchors, no multi-line strings.
+assets:
+  - name: Machine 1
+    id: machine-1
+    line: A
+    description: Sample machine: cycle sequence and home-return watchdog.
+    cpus: [PLC_1]
+    blocks:
+      - "*Machine1*"
+    tags:
+      - "Machine1_*"
+      - "DB_Machine1.*"
+      - EStop_Chain_OK
+    notes:
+      - "Fault_Code 101 = home timeout, 102 = drive not ready during cut (from FC_Machine1_Step N2 comment)."
+
+  - name: Machine 2
+    id: machine-2
+    line: B
+    cpus: [PLC_2]
+    blocks: ["FC_Machine2*"]
+    tags: ["Machine2_*"]

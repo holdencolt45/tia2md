@@ -1,0 +1,7 @@
+# Example: python3 tia2md.py diff samples/output/manifest.json <re-export>/manifest.json
+# Re-export two days later: every XML has a new DocumentInfo/Created time, and FC_Machine1_Step
+# changed (version 2.0 -> 2.1, fault code literal 16#0066 -> 16#0067). Only the real change is reported.
+old rev-2aedc6542cff64f1 (2026-10-10T13:45:36Z)  ->  new rev-a9f36080d8ec87aa (2026-10-10T13:45:36Z)
+CHANGED  PLC_1/block/FC_Machine1_Step (content, version 2.0->2.1)
+(7 doc(s) differ only in export metadata/rendering, e.g. export timestamp)
+# exit code: 1

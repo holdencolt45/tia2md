@@ -1,0 +1,503 @@
+{
+  "schema": "tia2md.manifest/1",
+  "generator": "tia2md",
+  "generator_version": "0.7.0",
+  "revision_id": "rev-05c40838be0f3924",
+  "revision_basis": "sha256 over generator version, project/version, each source path + content sha256 (XML without DocumentInfo), asset map sha256, hardware.json content sha256 (without exported_utc), and the Markdown mode when --lean. Unchanged engineering data re-exported later keeps the same revision_id.",
+  "generated_at": "2026-12-01T13:25:20Z",
+  "tia_project": "SAMPLE_Project",
+  "project_version": "2026.10-r3",
+  "export_info": {
+    "project_path": "C:\\TIA\\SAMPLE_Project\\SAMPLE_Project.ap19",
+    "project_last_modified": "2026-10-09T18:55:02Z",
+    "tia_version": "V19",
+    "openness_assembly_version": "19.0.0.0",
+    "export_time": "2026-10-09T19:42:10Z",
+    "exporter": "TiaExport 0.1.0"
+  },
+  "input_root": "input",
+  "cpus": [
+    "PLC_1",
+    "PLC_2"
+  ],
+  "doc_count": 21,
+  "docs": [
+    {
+      "doc_id": "PLC_1/block/DB_Machine1",
+      "doc_type": "block",
+      "path": "cpus/PLC_1/blocks/DB_Machine1.md",
+      "cpu": "PLC_1",
+      "name": "DB_Machine1",
+      "block_type": "DB",
+      "block_number": 212,
+      "block_language": "DB",
+      "block_version": "1.2",
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T19:42:12.0010000Z",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1.xml",
+      "source_sha256": "5a3e183ed3b268edc84afec2678cdae317c933039e01ca11def6b09c6beb6c21",
+      "source_content_sha256": "15eece9b19a4e0f5e0ca0c377089295fa042cf42b0e9199ebd990755cc1cd753",
+      "doc_sha256": "36ac06fa4a72a31fef38d72144c8623598c1f84c472567540892bef02b33e61e",
+      "network_ids": []
+    },
+    {
+      "doc_id": "PLC_1/block/DB_Machine1Recipe",
+      "doc_type": "block",
+      "path": "cpus/PLC_1/blocks/DB_Machine1Recipe.md",
+      "cpu": "PLC_1",
+      "name": "DB_Machine1Recipe",
+      "block_type": "DB",
+      "block_number": 213,
+      "block_language": "DB",
+      "block_version": "1.0",
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T19:42:12.1000000Z",
+      "source_path": "PLC_1/Program blocks/Machine1/DB_Machine1Recipe.xml",
+      "source_sha256": "1beca660a2c0563c0da300cf750e2107a13abd474a25fb9dd8350067a430559d",
+      "source_content_sha256": "398f073bdd67c126688650f6c13d9a5179d652cec69c43627105728f575cf8b6",
+      "doc_sha256": "1a32c82bdb1abe3e1884d46f25292362c4625fc6e3c005bd20e8dc2d4929b103",
+      "network_ids": []
+    },
+    {
+      "doc_id": "PLC_1/block/FB_Machine1_Seq",
+      "doc_type": "block",
+      "path": "cpus/PLC_1/blocks/FB_Machine1_Seq.md",
+      "cpu": "PLC_1",
+      "name": "FB_Machine1_Seq",
+      "block_type": "FB",
+      "block_number": 210,
+      "block_language": "LAD",
+      "block_version": "1.3",
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T19:42:12.4410000Z",
+      "source_path": "PLC_1/Program blocks/Machine1/FB_Machine1_Seq.xml",
+      "source_sha256": "07fad0a24d943325f80c57e1427d82d2dfb89404733a63b5f2f3946e10b7c808",
+      "source_content_sha256": "ae34915700c853dc3e7cfd8f12b8bf8566516f31f94902bd7be1b8300a3c96b7",
+      "doc_sha256": "d033edde9d14bb8d18849130d7879f340e97ffda79b3fdc10ce2aa26c5f18802",
+      "network_ids": [
+        "FB_Machine1_Seq#N1",
+        "FB_Machine1_Seq#N2",
+        "FB_Machine1_Seq#N3",
+        "FB_Machine1_Seq#N4"
+      ]
+    },
+    {
+      "doc_id": "PLC_1/block/FC_Demo_PID",
+      "doc_type": "block",
+      "path": "cpus/PLC_1/blocks/FC_Demo_PID.md",
+      "cpu": "PLC_1",
+      "name": "FC_Demo_PID",
+      "block_type": "FC",
+      "block_number": 901,
+      "block_language": "SCL",
+      "block_version": "0.1",
+      "tia_version": "V19",
+      "export_timestamp": "2026-11-24T00:00:00Z",
+      "source_path": "PLC_1/Program blocks/Demo/FC_Demo_PID.xml",
+      "source_sha256": "ce80ec188df70aeddc81c56d842463b8b70709d15cb22a9b48d533ec4db33ba2",
+      "source_content_sha256": "c98b74f841fc9ba87d6793d0b1974fd93c20aaafd7752fda3ed34b80426fead4",
+      "doc_sha256": "442c5a86f5b6361267b2a5c0e6909dd47a9a67a63a8e3cd0e556d5a040ee8fee",
+      "network_ids": [
+        "FC_Demo_PID#N1"
+      ]
+    },
+    {
+      "doc_id": "PLC_1/block/FC_Demo_Pump_Start",
+      "doc_type": "block",
+      "path": "cpus/PLC_1/blocks/FC_Demo_Pump_Start.md",
+      "cpu": "PLC_1",
+      "name": "FC_Demo_Pump_Start",
+      "block_type": "FC",
+      "block_number": 900,
+      "block_language": "STL",
+      "block_version": "0.1",
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T19:42:12.5000000Z",
+      "source_path": "PLC_1/Program blocks/Demo/FC_Demo_Pump_Start.xml",
+      "source_sha256": "f44ad405c20c4c1095e42b8b37ce4ce9d68dcbef53d921ae508be64645eae334",
+      "source_content_sha256": "d12607a7541c59ae4ba20be336413d7a680359ae7075ec201bb9c105b3b52276",
+      "doc_sha256": "db142b796bf17dc6520e97d6a457cd68f9c5238838173d8c88a65c5507341e8a",
+      "network_ids": [
+        "FC_Demo_Pump_Start#N1",
+        "FC_Demo_Pump_Start#N2",
+        "FC_Demo_Pump_Start#N3",
+        "FC_Demo_Pump_Start#N4"
+      ]
+    },
+    {
+      "doc_id": "PLC_1/block/FC_Machine1_Step",
+      "doc_type": "block",
+      "path": "cpus/PLC_1/blocks/FC_Machine1_Step.md",
+      "cpu": "PLC_1",
+      "name": "FC_Machine1_Step",
+      "block_type": "FC",
+      "block_number": 211,
+      "block_language": "SCL",
+      "block_version": "2.0",
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T19:42:12.9020000Z",
+      "source_path": "PLC_1/Program blocks/Machine1/FC_Machine1_Step.xml",
+      "source_sha256": "a1fe62edfdfdad53e406c35ff4867276b80c7557c53544258d36cbc3334826ae",
+      "source_content_sha256": "930a2a88b62fb00eb26fc5879b13ab1d56bf2b1e1ae507150d890552e985879e",
+      "doc_sha256": "ac789ddf89570e91a6aa6bbce6737c6529c224db838506933ab1ca486d7c8931",
+      "network_ids": [
+        "FC_Machine1_Step#N1",
+        "FC_Machine1_Step#N2"
+      ]
+    },
+    {
+      "doc_id": "PLC_1/block/PID_1",
+      "doc_type": "block",
+      "path": "cpus/PLC_1/technology_objects/PID_1.md",
+      "cpu": "PLC_1",
+      "name": "PID_1",
+      "block_type": "DB",
+      "block_number": 4250,
+      "block_language": "DB",
+      "block_version": "3.1",
+      "tia_version": "V19",
+      "export_timestamp": "2026-11-24T00:00:00Z",
+      "source_path": "PLC_1/technology_objects/PID_1.xml",
+      "source_sha256": "0603cabb8a97297bf6e582c368b96737dd20ebac91d6e2c649535129736eaa13",
+      "source_content_sha256": "cd5cb0dc42a25da92e90a3effd7e79d519423ef06ad47433b24cd5ebb1089cab",
+      "doc_sha256": "2fe26eb7bb3f3eff35981d1b8dcf9ae61d9200fbeb13b45a9b123cfe675a51d5",
+      "network_ids": []
+    },
+    {
+      "doc_id": "PLC_1/tagtable/Demo_IO",
+      "doc_type": "tag_table",
+      "path": "cpus/PLC_1/tags/Demo_IO.md",
+      "cpu": "PLC_1",
+      "name": "Demo_IO",
+      "block_type": null,
+      "block_number": null,
+      "block_language": null,
+      "block_version": null,
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T19:42:11.6000000Z",
+      "source_path": "PLC_1/PLC tags/Demo_IO.xml",
+      "source_sha256": "a3b37aeab83d534039dacd529482b696c5444aafd835388d3a39154f16fc66b6",
+      "source_content_sha256": "fa0a5a91fae630bda3e9f0cf87bdd81d0b0afa19f2973af1c98cb58b8cba5683",
+      "doc_sha256": "7a8d55503ef616326a0302d20bdd48bfa1047523d2ba0280e46aee4f61aef869",
+      "network_ids": []
+    },
+    {
+      "doc_id": "PLC_1/tagtable/IO_1",
+      "doc_type": "tag_table",
+      "path": "cpus/PLC_1/tags/IO_1.md",
+      "cpu": "PLC_1",
+      "name": "IO_1",
+      "block_type": null,
+      "block_number": null,
+      "block_language": null,
+      "block_version": null,
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T19:42:11.5120000Z",
+      "source_path": "PLC_1/PLC tags/IO_1.xml",
+      "source_sha256": "ee13d97ded855b003fe534f0743736f4145990373a959588edcaff0114872717",
+      "source_content_sha256": "f718d038e2127a69355984b0797888882a9d76d6d463315e44ff6f5de2419fb2",
+      "doc_sha256": "9bab0668a31ef58c7c0621c4c4e2982952527b8560108862689ec365670caf76",
+      "network_ids": []
+    },
+    {
+      "doc_id": "PLC_1/udt/UDT_Machine1Timeouts",
+      "doc_type": "udt",
+      "path": "cpus/PLC_1/types/UDT_Machine1Timeouts.md",
+      "cpu": "PLC_1",
+      "name": "UDT_Machine1Timeouts",
+      "block_type": "UDT",
+      "block_number": null,
+      "block_language": null,
+      "block_version": null,
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T19:42:11.9000000Z",
+      "source_path": "PLC_1/PLC data types/Machine1/UDT_Machine1Timeouts.xml",
+      "source_sha256": "b753d77e79bc9bb9cbcdaf80162866fb1c776faf3abda20ca554ac57dd5627bf",
+      "source_content_sha256": "3b3db5c14ceb5502dac593d94752ab6e63c77cbc8893aab2f1250a7f915abc1b",
+      "doc_sha256": "a6660953ba980e3b3bc9362a179ed847c7c8f9771e20d1247a3f403c4c0cadab",
+      "network_ids": []
+    },
+    {
+      "doc_id": "PLC_2/block/FB_Demo_Valve",
+      "doc_type": "block",
+      "path": "cpus/PLC_2/blocks/FB_Demo_Valve.md",
+      "cpu": "PLC_2",
+      "name": "FB_Demo_Valve",
+      "block_type": "FB",
+      "block_number": 300,
+      "block_language": "LAD",
+      "block_version": "1.0",
+      "tia_version": "V19",
+      "export_timestamp": "2026-11-30T12:00:01.0000000Z",
+      "source_path": "PLC_2/Program blocks/Valves/FB_Demo_Valve.xml",
+      "source_sha256": "ed786618ba2526b1d98ad74c8f9e5b20b2c183379d19527eccd96093745d6612",
+      "source_content_sha256": "7dc0ffaf146dd4f96274fbbabce2ab2b90df48fdd3853b8f36069b905652bad0",
+      "doc_sha256": "5be04f8bdaeaaef18b5bda080d421e7c8f21b1b443c98308ca4a5010efcbc6de",
+      "network_ids": [
+        "FB_Demo_Valve#N1",
+        "FB_Demo_Valve#N2"
+      ]
+    },
+    {
+      "doc_id": "PLC_2/block/FC_Demo_Valves",
+      "doc_type": "block",
+      "path": "cpus/PLC_2/blocks/FC_Demo_Valves.md",
+      "cpu": "PLC_2",
+      "name": "FC_Demo_Valves",
+      "block_type": "FC",
+      "block_number": 310,
+      "block_language": "LAD",
+      "block_version": "1.0",
+      "tia_version": "V19",
+      "export_timestamp": "2026-11-30T12:00:05.0000000Z",
+      "source_path": "PLC_2/Program blocks/Valves/FC_Demo_Valves.xml",
+      "source_sha256": "a378d27f8d98f072f232dae0ba1112ef97f91b25ed796d177c815759a6fa4e89",
+      "source_content_sha256": "36102abd3af42c3265ab2767f6373e9fcb4d0cf0dfe9c8e8792db453d93bc72d",
+      "doc_sha256": "cc98743a5c501ab00a91b0929d3b01b46c8d44c1624b77bd519a8f1cfa259dea",
+      "network_ids": [
+        "FC_Demo_Valves#N1",
+        "FC_Demo_Valves#N2",
+        "FC_Demo_Valves#N3",
+        "FC_Demo_Valves#N4",
+        "FC_Demo_Valves#N5",
+        "FC_Demo_Valves#N6"
+      ]
+    },
+    {
+      "doc_id": "PLC_2/block/FC_Machine2_Perm",
+      "doc_type": "block",
+      "path": "cpus/PLC_2/blocks/FC_Machine2_Perm.md",
+      "cpu": "PLC_2",
+      "name": "FC_Machine2_Perm",
+      "block_type": "FC",
+      "block_number": 120,
+      "block_language": "LAD",
+      "block_version": "0.9",
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T20:05:41.0000000Z",
+      "source_path": "PLC_2/Program blocks/FC_Machine2_Perm.xml",
+      "source_sha256": "cda8d487dcf87410cbe480f7a296afc2e4e7254d01a337e2b8ba31e94dd618c0",
+      "source_content_sha256": "f1b9d228159a04d5d48914c1ba25b121ec20499b3c1e16e8a1693a55cd5e6329",
+      "doc_sha256": "be7f06b222bcc30229dcf32c9a6d35b34f46821d07c087f4b9b479efebac65b3",
+      "network_ids": [
+        "FC_Machine2_Perm#N1"
+      ]
+    },
+    {
+      "doc_id": "PLC_2/block/Valve1_DB",
+      "doc_type": "block",
+      "path": "cpus/PLC_2/blocks/Valve1_DB.md",
+      "cpu": "PLC_2",
+      "name": "Valve1_DB",
+      "block_type": "DB",
+      "block_number": 301,
+      "block_language": "DB",
+      "block_version": "1.0",
+      "tia_version": "V19",
+      "export_timestamp": "2026-11-30T12:00:02.0000000Z",
+      "source_path": "PLC_2/Program blocks/Valves/Valve1_DB.xml",
+      "source_sha256": "053c52a251f8ae950cd7b13929ef5e4cb668ed35303c56fceda67ec698623123",
+      "source_content_sha256": "2bf1d8a38ede3d1f2af7246179ab05086676c071b2f1cab4c5164a92408121bf",
+      "doc_sha256": "bddc8164296c6ba195fc49a9eab9765a47dff0abfbd7d6ce3fd441901c95d3de",
+      "network_ids": []
+    },
+    {
+      "doc_id": "PLC_2/block/Valve2_DB",
+      "doc_type": "block",
+      "path": "cpus/PLC_2/blocks/Valve2_DB.md",
+      "cpu": "PLC_2",
+      "name": "Valve2_DB",
+      "block_type": "DB",
+      "block_number": 302,
+      "block_language": "DB",
+      "block_version": "1.0",
+      "tia_version": "V19",
+      "export_timestamp": "2026-11-30T12:00:03.0000000Z",
+      "source_path": "PLC_2/Program blocks/Valves/Valve2_DB.xml",
+      "source_sha256": "4ca512cf3bcb7e2ce43c60f9b352b1d7f48d06e7a745d395fd6e4ff6954e1a83",
+      "source_content_sha256": "fad966c2786d62d740f74d2fb4b95a4d2ad15143baeae5feb572ec9e540e78a0",
+      "doc_sha256": "e5ee3175880d101d879ea74a3611f64fe8ab428d59d8da346820e8b001fb3e7c",
+      "network_ids": []
+    },
+    {
+      "doc_id": "PLC_2/tagtable/Demo_S5",
+      "doc_type": "tag_table",
+      "path": "cpus/PLC_2/tags/Demo_S5.md",
+      "cpu": "PLC_2",
+      "name": "Demo_S5",
+      "block_type": null,
+      "block_number": null,
+      "block_language": null,
+      "block_version": null,
+      "tia_version": "V19",
+      "export_timestamp": "2026-11-30T12:00:00.0000000Z",
+      "source_path": "PLC_2/PLC tags/Demo_S5.xml",
+      "source_sha256": "89cda8dba547340d644822817432994362daa141ab6eb1b64b5640607aa43c21",
+      "source_content_sha256": "42249fe8bde05fbcf7d90064f8cde946cae366adf9811ce0d0cf2191760bb5e3",
+      "doc_sha256": "f0ec966ab3adef5866cf5a949bd83cd432e168972ad2515e073e2897c54d9874",
+      "network_ids": []
+    },
+    {
+      "doc_id": "PLC_2/tagtable/IO_2",
+      "doc_type": "tag_table",
+      "path": "cpus/PLC_2/tags/IO_2.md",
+      "cpu": "PLC_2",
+      "name": "IO_2",
+      "block_type": null,
+      "block_number": null,
+      "block_language": null,
+      "block_version": null,
+      "tia_version": "V19",
+      "export_timestamp": "2026-10-09T20:05:40.0000000Z",
+      "source_path": "PLC_2/PLC tags/IO_2.xml",
+      "source_sha256": "49d3f36e8742e5d15f564dc6e597509a3c743ee73472236858f1c064ba181c60",
+      "source_content_sha256": "c9fce7806063333715f6ebe42ba3f87fe91696198e057066603ff462ad57b3a5",
+      "doc_sha256": "5e6e4877835d1447755ed4550bf38ceabc8347fd7f6d57f9630f036b4f8a46ab",
+      "network_ids": []
+    },
+    {
+      "doc_id": "asset/machine-1",
+      "doc_type": "asset",
+      "path": "assets/machine-1.md",
+      "cpu": null,
+      "name": "Machine 1",
+      "source_path": "asset_map.yaml",
+      "source_sha256": "7debc2911ce56cda23afdbb03515eb478c63d1820a54d1eb46f6e6f5876dca0c",
+      "source_content_sha256": "7debc2911ce56cda23afdbb03515eb478c63d1820a54d1eb46f6e6f5876dca0c",
+      "doc_sha256": "7fc7e6bb1c097fb6d5090d349fce2f65259a7a1fceade3639e5688ff6f9f6449",
+      "linked_blocks": [
+        "PLC_1/block/DB_Machine1",
+        "PLC_1/block/DB_Machine1Recipe",
+        "PLC_1/block/FB_Machine1_Seq",
+        "PLC_1/block/FC_Machine1_Step"
+      ],
+      "linked_tags": [
+        "PLC_1:DB_Machine1.Cut_Count",
+        "PLC_1:DB_Machine1.Fault_Code",
+        "PLC_1:DB_Machine1.Last_Step",
+        "PLC_1:DB_Machine1.Seq_Fault",
+        "PLC_1:DB_Machine1.Seq_Ready",
+        "PLC_1:DB_Machine1.Seq_Step",
+        "PLC_1:DB_Machine1.Step_Time_ms",
+        "PLC_1:DB_Machine1.Timeouts",
+        "PLC_1:EStop_Chain_OK",
+        "PLC_1:Machine1_Cut_Cmd",
+        "PLC_1:Machine1_Cut_Request",
+        "PLC_1:Machine1_Drive_Enable",
+        "PLC_1:Machine1_Drive_Ready",
+        "PLC_1:Machine1_Fault_Lamp",
+        "PLC_1:Machine1_Fault_Reset_PB",
+        "PLC_1:Machine1_Home_Prox"
+      ]
+    },
+    {
+      "doc_id": "asset/machine-2",
+      "doc_type": "asset",
+      "path": "assets/machine-2.md",
+      "cpu": null,
+      "name": "Machine 2",
+      "source_path": "asset_map.yaml",
+      "source_sha256": "7debc2911ce56cda23afdbb03515eb478c63d1820a54d1eb46f6e6f5876dca0c",
+      "source_content_sha256": "7debc2911ce56cda23afdbb03515eb478c63d1820a54d1eb46f6e6f5876dca0c",
+      "doc_sha256": "9728bbb53453c859e9c8517d0e31cc31cfbbe2f580de713a42c174fae0b6aa9f",
+      "linked_blocks": [
+        "PLC_2/block/FC_Machine2_Perm"
+      ],
+      "linked_tags": [
+        "PLC_2:Machine2_Perm_Out",
+        "PLC_2:Machine2_Ready"
+      ]
+    },
+    {
+      "doc_id": "PLC_1/hw",
+      "doc_type": "hardware",
+      "path": "cpus/PLC_1/hw.md",
+      "cpu": "PLC_1",
+      "name": "hw",
+      "source_path": "hardware.json",
+      "source_sha256": "0e680e33b84761452eb287c939cae625fe450f02147c4a8af9b6bbe6fb717e36",
+      "source_content_sha256": "1c7608e4dd54a8c86cb30427b829d189f231111e2a4ef1b9c1b738c92a05bbf3",
+      "doc_sha256": "5c37bba58dba9f192d8b089996f8ee5e3774cd1cdc738e834e33868f97da4658"
+    },
+    {
+      "doc_id": "PLC_2/hw",
+      "doc_type": "hardware",
+      "path": "cpus/PLC_2/hw.md",
+      "cpu": "PLC_2",
+      "name": "hw",
+      "source_path": "hardware.json",
+      "source_sha256": "0e680e33b84761452eb287c939cae625fe450f02147c4a8af9b6bbe6fb717e36",
+      "source_content_sha256": "1c7608e4dd54a8c86cb30427b829d189f231111e2a4ef1b9c1b738c92a05bbf3",
+      "doc_sha256": "f17dffee7edf04c3a25a3f2808380fbab23c6a72880c32d42729540602b8da96"
+    }
+  ],
+  "artifacts": {
+    "index.md": "9532b63e328c1781f06e9dd7f308100ca6a2e174474b1ab05110618e9703a01b",
+    "tags_catalog.csv": "95209fd24b10db0380ad54181101513a9e81d176dff7f1b8e7002f7908ad0c89",
+    "tags_catalog.json": "b66366ac72b07a9ba070015a209d2f8d661473f38c3c9ee328cbcea275392907"
+  },
+  "tag_count": 55,
+  "catalog_mode": "compact",
+  "catalog_depth": 1,
+  "catalog_rows": 55,
+  "truncated": false,
+  "unresolved_references": [
+    {
+      "cpu": "PLC_1",
+      "symbol": "DB_Demo_Tank.High",
+      "networks": [
+        "FC_Demo_Pump_Start#N1"
+      ],
+      "reason": "container_not_in_export"
+    },
+    {
+      "cpu": "PLC_1",
+      "symbol": "DB_Demo_Tank.Level",
+      "networks": [
+        "FC_Demo_Pump_Start#N1"
+      ],
+      "reason": "container_not_in_export"
+    },
+    {
+      "cpu": "PLC_1",
+      "symbol": "DB_Demo_Tank.Level_Copy",
+      "networks": [
+        "FC_Demo_Pump_Start#N1"
+      ],
+      "reason": "container_not_in_export"
+    },
+    {
+      "cpu": "PLC_1",
+      "symbol": "Demo_Pump_Aux",
+      "networks": [
+        "FC_Demo_Pump_Start#N2"
+      ],
+      "reason": "not_in_export"
+    },
+    {
+      "cpu": "PLC_2",
+      "symbol": "Line_Run_Perm",
+      "networks": [
+        "FC_Machine2_Perm#N1"
+      ],
+      "reason": "not_in_export"
+    }
+  ],
+  "hardware_unassigned_devices": [
+    "Spare_ET200SP"
+  ],
+  "skipped_files": [],
+  "warnings": [
+    "FC_Demo_Pump_Start network 2: STL: unrecognised mnemonic 'FUTURE_OP' (rendered as-is)",
+    "FC_Demo_Pump_Start network 2: STL: unmapped absolute address [Area=Mystic Type=Bool BitOffset=8] (rendered raw)",
+    "FC_Demo_Pump_Start network 2: STL: undecoded child element(s) FutureThing",
+    "FC_Demo_Pump_Start network 2: STL: undecoded statement Mystery"
+  ],
+  "stl_networks": {
+    "decoded": 3,
+    "with_warnings": 1,
+    "note": "STL decoding follows the observed TIA Portal V19 Openness XML format; indirect/constant operands are UNVERIFIED and the raw XML is authoritative."
+  },
+  "markdown_mode": "full",
+  "markdown_chars": 80371
+}

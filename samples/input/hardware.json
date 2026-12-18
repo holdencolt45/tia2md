@@ -1,0 +1,281 @@
+{
+  "schema": "tia-export.hardware/1",
+  "project": "SAMPLE_Project",
+  "exported_utc": "2026-10-09T19:42:20Z",
+  "plcs": [
+    {
+      "cpu": "PLC_1",
+      "plc_software": "PLC_1",
+      "device": "Station_1",
+      "device_item": "PLC_1",
+      "order_number": "6ES7 518-4AP00-0AB0",
+      "firmware_version": "V3.1"
+    },
+    {
+      "cpu": "PLC_2",
+      "plc_software": "PLC_2",
+      "device": "Station_2",
+      "device_item": "PLC_2",
+      "order_number": "6ES7 516-3AN02-0AB0",
+      "firmware_version": "V3.1"
+    }
+  ],
+  "devices": [
+    {
+      "name": "Station_1",
+      "type_identifier": "System:Device.S71500",
+      "items": [
+        {
+          "name": "Rail_0",
+          "type_identifier": null,
+          "classification": "None",
+          "position_number": 0,
+          "order_number": null,
+          "firmware_version": null
+        },
+        {
+          "name": "PLC_1",
+          "type_identifier": "OrderNumber:6ES7 518-4AP00-0AB0/V3.1",
+          "classification": "CPU",
+          "position_number": 1,
+          "order_number": "6ES7 518-4AP00-0AB0",
+          "firmware_version": "V3.1"
+        },
+        {
+          "name": "PROFINET interface_1",
+          "type_identifier": null,
+          "classification": "None",
+          "position_number": 32768,
+          "order_number": null,
+          "firmware_version": null,
+          "interface_type": "Ethernet",
+          "nodes": [
+            {
+              "node": "E1",
+              "ip": "10.20.30.10",
+              "subnet_mask": "255.255.255.0",
+              "pn_device_name": "plc-1",
+              "pn_device_name_auto": "False",
+              "subnet": "PN/IE_1"
+            }
+          ],
+          "io_systems": [
+            {
+              "role": "controller",
+              "io_system": "PROFINET IO-System IO_1 (100)"
+            }
+          ]
+        },
+        {
+          "name": "PROFINET interface_2",
+          "type_identifier": null,
+          "classification": "None",
+          "position_number": 32769,
+          "order_number": null,
+          "firmware_version": null,
+          "interface_type": "Ethernet",
+          "nodes": [
+            {
+              "node": "E2",
+              "ip": "192.168.50.10",
+              "subnet_mask": "255.255.255.0",
+              "pn_device_name": "plc-1-x2",
+              "pn_device_name_auto": "False",
+              "subnet": "PN/IE_PLANT"
+            }
+          ],
+          "io_systems": []
+        },
+        {
+          "name": "DI 32x24VDC HF_1",
+          "type_identifier": "OrderNumber:6ES7 521-1BL00-0AB0/V2.2",
+          "classification": "None",
+          "position_number": 2,
+          "order_number": "6ES7 521-1BL00-0AB0",
+          "firmware_version": "V2.2"
+        },
+        {
+          "name": "DQ 32x24VDC/0.5A HF_1",
+          "type_identifier": "OrderNumber:6ES7 522-1BL01-0AB0/V1.1",
+          "classification": "None",
+          "position_number": 3,
+          "order_number": "6ES7 522-1BL01-0AB0",
+          "firmware_version": "V1.1"
+        }
+      ]
+    },
+    {
+      "name": "ET200SP_1",
+      "type_identifier": "System:Device.ET200SP",
+      "items": [
+        {
+          "name": "IM155-6PN HF",
+          "type_identifier": "OrderNumber:6ES7 155-6AU01-0CN0/V4.2",
+          "classification": "None",
+          "position_number": 0,
+          "order_number": "6ES7 155-6AU01-0CN0",
+          "firmware_version": "V4.2"
+        },
+        {
+          "name": "PROFINET interface",
+          "type_identifier": null,
+          "classification": "None",
+          "position_number": 32768,
+          "order_number": null,
+          "firmware_version": null,
+          "interface_type": "Ethernet",
+          "nodes": [
+            {
+              "node": "E1",
+              "ip": "10.20.30.21",
+              "subnet_mask": "255.255.255.0",
+              "pn_device_name": "et200sp-1",
+              "pn_device_name_auto": "False",
+              "subnet": "PN/IE_1"
+            }
+          ],
+          "io_systems": [
+            {
+              "role": "device",
+              "io_system": "PROFINET IO-System IO_1 (100)"
+            }
+          ]
+        },
+        {
+          "name": "DI 16x24VDC ST_1",
+          "type_identifier": "OrderNumber:6ES7 131-6BH01-0BA0/V2.0",
+          "classification": "None",
+          "position_number": 1,
+          "order_number": "6ES7 131-6BH01-0BA0",
+          "firmware_version": "V2.0"
+        }
+      ]
+    },
+    {
+      "name": "Machine1_Drive",
+      "type_identifier": "System:Device.SINAMICS",
+      "items": [
+        {
+          "name": "CU320-2 PN",
+          "type_identifier": "OrderNumber:6SL3040-1MA01-0AA0/V5.2",
+          "classification": "None",
+          "position_number": 0,
+          "order_number": "6SL3040-1MA01-0AA0",
+          "firmware_version": "V5.2"
+        },
+        {
+          "name": "PROFINET interface",
+          "type_identifier": null,
+          "classification": "None",
+          "position_number": 32768,
+          "order_number": null,
+          "firmware_version": null,
+          "interface_type": "Ethernet",
+          "nodes": [
+            {
+              "node": "E1",
+              "ip": "10.20.30.31",
+              "subnet_mask": "255.255.255.0",
+              "pn_device_name": "machine1-drive",
+              "pn_device_name_auto": "False",
+              "subnet": "PN/IE_1"
+            }
+          ],
+          "io_systems": [
+            {
+              "role": "device",
+              "io_system": "PROFINET IO-System IO_1 (100)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HMI_1",
+      "type_identifier": "System:Device.Unified",
+      "items": [
+        {
+          "name": "MTP1500 Unified",
+          "type_identifier": "OrderNumber:6AV2 128-3QB06-0AX1/V19.0",
+          "classification": "None",
+          "position_number": 0,
+          "order_number": "6AV2 128-3QB06-0AX1",
+          "firmware_version": "V19.0"
+        },
+        {
+          "name": "PROFINET interface",
+          "type_identifier": null,
+          "classification": "None",
+          "position_number": 1,
+          "order_number": null,
+          "firmware_version": null,
+          "interface_type": "Ethernet",
+          "nodes": [
+            {
+              "node": "E1",
+              "ip": "192.168.50.40",
+              "subnet_mask": "255.255.255.0",
+              "pn_device_name": "hmi-1",
+              "pn_device_name_auto": "True",
+              "subnet": "PN/IE_PLANT"
+            }
+          ],
+          "io_systems": []
+        }
+      ]
+    },
+    {
+      "name": "Station_2",
+      "type_identifier": "System:Device.S71500",
+      "items": [
+        {
+          "name": "PLC_2",
+          "type_identifier": "OrderNumber:6ES7 516-3AN02-0AB0/V3.1",
+          "classification": "CPU",
+          "position_number": 1,
+          "order_number": "6ES7 516-3AN02-0AB0",
+          "firmware_version": "V3.1"
+        },
+        {
+          "name": "PROFINET interface_1",
+          "type_identifier": null,
+          "classification": "None",
+          "position_number": 32768,
+          "order_number": null,
+          "firmware_version": null,
+          "interface_type": "Ethernet",
+          "nodes": [
+            {
+              "node": "E1",
+              "ip": "10.20.40.10",
+              "subnet_mask": "255.255.255.0",
+              "pn_device_name": "plc-2",
+              "pn_device_name_auto": "False",
+              "subnet": "PN/IE_2"
+            }
+          ],
+          "io_systems": [
+            {
+              "role": "controller",
+              "io_system": "PROFINET IO-System IO_2 (100)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Spare_ET200SP",
+      "type_identifier": "System:Device.ET200SP",
+      "items": [
+        {
+          "name": "IM155-6PN ST",
+          "type_identifier": "OrderNumber:6ES7 155-6AU00-0BN0/V4.1",
+          "classification": "None",
+          "position_number": 0,
+          "order_number": "6ES7 155-6AU00-0BN0",
+          "firmware_version": "V4.1"
+        }
+      ]
+    }
+  ]
+}

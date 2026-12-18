@@ -1,0 +1,4 @@
+bin/
+obj/
+compile-check/bin/
+compile-check/obj/

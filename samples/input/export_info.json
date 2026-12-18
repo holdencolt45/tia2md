@@ -1,0 +1,35 @@
+{
+  "project": "SAMPLE_Project",
+  "project_path": "C:\\TIA\\SAMPLE_Project\\SAMPLE_Project.ap19",
+  "project_version": "2026.10-r3",
+  "project_author": "SAMPLE",
+  "project_last_modified": "2026-10-09T18:55:02Z",
+  "tia_version": "V19",
+  "openness_assembly_version": "19.0.0.0",
+  "export_time": "2026-10-09T19:42:10Z",
+  "exporter": "TiaExport 0.1.0",
+  "export_options": "WithDefaults|WithReadOnly",
+  "note": "Synthetic sample, not plant code.",
+  "cpus": {
+    "PLC_1": {
+      "model": "6ES7 518-4AP00-0AB0",
+      "device": "Station_1",
+      "device_item": "PLC_1",
+      "plc_software": "PLC_1",
+      "firmware_version": "V3.1"
+    },
+    "PLC_2": {
+      "model": "6ES7 516-3AN02-0AB0",
+      "device": "Station_2",
+      "device_item": "PLC_2",
+      "plc_software": "PLC_2",
+      "firmware_version": "V3.1"
+    }
+  },
+  "counts": {
+    "ok": 20,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 0
+  }
+}

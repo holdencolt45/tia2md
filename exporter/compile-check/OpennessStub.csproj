@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- COMPILE-CHECK ONLY. Linux syntax check. Builds a fake "Siemens.Engineering" assembly that
+       declares the Openness members TiaExport assumes, so the exporter can be syntax-checked without TIA.
+       Never build this on Windows. Never ship the assembly or load it at runtime.
+       On Windows use: dotnet build -c Release
+       against the installed TIA Portal V19 Siemens.Engineering.dll.
+       If bin/ or obj/ came from this stub, delete both before that Release build. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>Siemens.Engineering</AssemblyName>
+    <LangVersion>7.3</LangVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

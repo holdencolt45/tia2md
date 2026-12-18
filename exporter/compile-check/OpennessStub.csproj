@@ -1,17 +1,38 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <!-- COMPILE-CHECK ONLY. Linux syntax check. Builds a fake "Siemens.Engineering" assembly that
+<Project>
+  <!-- COMPILE-CHECK ONLY. Linux/macOS syntax check. Builds a fake "Siemens.Engineering" assembly that
        declares the Openness members TiaExport assumes, so the exporter can be syntax-checked without TIA.
        Never build this on Windows. Never ship the assembly or load it at runtime.
-       On Windows use: dotnet build -c Release
+       UseOpennessStub=true fails the TiaExport build on Windows (TypeLoadException at run time).
+       On Windows use: .\build.ps1   or   dotnet build -c Release
        against the installed TIA Portal V19 Siemens.Engineering.dll.
-       If bin/ or obj/ came from this stub, delete both before that Release build. -->
+       Outputs are forced under ..\bin\stub\ and ..\obj\stub\compile-check\ (for example
+       ..\bin\stub\Release\Siemens.Engineering.dll). This project does not write
+       compile-check\bin or compile-check\obj. The SDK is imported explicitly so those
+       paths are set before restore. -->
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\bin\stub\</BaseOutputPath>
+    <OutputPath>$(MSBuildThisFileDirectory)..\bin\stub\$(Configuration)\</OutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\obj\stub\compile-check\</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>$(MSBuildThisFileDirectory)..\obj\stub\compile-check\$(Configuration)\</IntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>Siemens.Engineering</AssemblyName>
     <LangVersion>7.3</LangVersion>
     <IsPackable>false</IsPackable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>$(MSBuildThisFileDirectory)..\bin\stub\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>$(MSBuildThisFileDirectory)..\obj\stub\compile-check\$(Configuration)\</IntermediateOutputPath>
   </PropertyGroup>
   <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

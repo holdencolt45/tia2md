@@ -18,6 +18,8 @@ If unittest is missing, the install is not a full Python. Fix that before conver
 
 ## 2. Build the exporter (no NuGet)
 
+On a machine with internet/NuGet or a normal setup, run .\exporter\build.ps1.
+
 On a machine without internet access, "dotnet build" tries NuGet and fails with NU1301, so use the command below instead.
 
 Compile with the .NET SDK's csc.dll and the .NET Framework reference DLLs, against that machine's

@@ -1,9 +1,40 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project>
   <!--
     TIA Portal V19 Openness exporter. Read-only: exports SimaticML/sources/JSON, never saves the project.
-    Build:  dotnet build -c Release            (or open in Visual Studio 2019/2022)
-    Override the Openness location:  dotnet build -p:TiaPublicApiDir="D:\Siemens\Portal V19\PublicAPI\V19"
+
+    Windows (one-shot):  .\build.ps1
+      Locates the V19 PublicAPI, cleans bin/obj, builds Release against the real
+      Siemens.Engineering.dll, and checks the exe. From the repo root: .\exporter\build.ps1
+    Manual:  dotnet build -c Release     (or open in Visual Studio 2019/2022, Release|x64)
+    Non-default Openness location:
+      .\build.ps1 -TiaPublicApiDir "D:\Siemens\Portal V19\PublicAPI\V19"
+      dotnet build -c Release -p:TiaPublicApiDir="D:\Siemens\Portal V19\PublicAPI\V19"
+
+    Linux/macOS syntax check only. Never pass -p:UseOpennessStub=true on Windows:
+    the build fails on purpose (the stub exe throws TypeLoadException on a TIA machine).
+      dotnet build -c Release -p:UseOpennessStub=true
+    Stub outputs go only to bin/stub/ and obj/stub/ (for example bin/stub/Release/).
+    They do not create or overwrite bin/Release/ or compile-check/bin or compile-check/obj.
+
+    The SDK is imported explicitly so the stub PropertyGroup is applied before
+    restore chooses obj/.
   -->
+
+  <!-- Applied before the SDK import. Restore files then stay under obj/stub/,
+       and a stub build cannot write bin/Release/. Configuration is defaulted
+       here because $(Configuration) is expanded immediately. -->
+  <PropertyGroup Condition="'$(UseOpennessStub)' == 'true'">
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <BaseOutputPath>bin\stub\</BaseOutputPath>
+    <OutputPath>bin\stub\$(Configuration)\</OutputPath>
+    <BaseIntermediateOutputPath>obj\stub\</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>obj\stub\$(Configuration)\</IntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>obj\stub\</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net48</TargetFramework>
@@ -15,10 +46,19 @@
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <TiaPublicApiDir Condition="'$(TiaPublicApiDir)' == ''">C:\Program Files\Siemens\Automation\Portal V19\PublicAPI\V19</TiaPublicApiDir>
-    <!-- Linux syntax check only. Never pass -p:UseOpennessStub=true on Windows.
-         That flag builds a fake Siemens.Engineering.dll and must never be shipped.
-         On Windows: if bin/ or obj/ came from a stub build, delete both, then dotnet build -c Release. -->
+    <!-- Linux/macOS syntax check only. Never pass -p:UseOpennessStub=true on Windows:
+         the build fails (stub exe throws TypeLoadException on a TIA machine).
+         Stub output is bin/stub/$(Configuration)/ and obj/stub/, never bin/Release/.
+         On Windows run .\build.ps1 or dotnet build -c Release. -->
     <UseOpennessStub Condition="'$(UseOpennessStub)' == ''">false</UseOpennessStub>
+  </PropertyGroup>
+
+  <!-- SDK props may fill OutputPath while importing. Re-assert stub paths after that. -->
+  <PropertyGroup Condition="'$(UseOpennessStub)' == 'true'">
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\stub\$(Configuration)\</OutputPath>
+    <BaseIntermediateOutputPath>obj\stub\</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>obj\stub\$(Configuration)\</IntermediateOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -34,11 +74,29 @@
     </Reference>
   </ItemGroup>
   <ItemGroup Condition="'$(UseOpennessStub)' == 'true'">
-    <ProjectReference Include="compile-check\OpennessStub.csproj" />
+    <!-- AdditionalProperties are global properties of the stub project, so they apply
+         before its SDK import. compile-check/bin and compile-check/obj are never written. -->
+    <ProjectReference Include="compile-check\OpennessStub.csproj">
+      <AdditionalProperties>OutputPath=$(MSBuildThisFileDirectory)bin\stub\$(Configuration)\;BaseOutputPath=$(MSBuildThisFileDirectory)bin\stub\;IntermediateOutputPath=$(MSBuildThisFileDirectory)obj\stub\compile-check\$(Configuration)\;BaseIntermediateOutputPath=$(MSBuildThisFileDirectory)obj\stub\compile-check\;MSBuildProjectExtensionsPath=$(MSBuildThisFileDirectory)obj\stub\compile-check\;AppendTargetFrameworkToOutputPath=false</AdditionalProperties>
+    </ProjectReference>
   </ItemGroup>
 
   <!-- Only needed when building off-Windows (no .NET Framework targeting pack). -->
   <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
+
+  <Target Name="RejectOpennessStubOnWindows"
+          BeforeTargets="PrepareForBuild"
+          Condition="'$(UseOpennessStub)' == 'true' And '$(OS)' == 'Windows_NT'">
+    <Error Text="UseOpennessStub=true is for non-Windows compile checks only and produces a broken exe (TypeLoadException) on TIA Portal machines. On Windows run .\build.ps1 or dotnet build -c Release." />
+  </Target>
+
+  <Target Name="RequireSiemensEngineeringDll"
+          BeforeTargets="PrepareForBuild"
+          Condition="'$(UseOpennessStub)' != 'true' And !Exists('$(TiaPublicApiDir)\Siemens.Engineering.dll')">
+    <Error Text="Siemens.Engineering.dll was not found at $(TiaPublicApiDir)\Siemens.Engineering.dll. Pass -p:TiaPublicApiDir=&quot;&lt;path to PublicAPI\V19&gt;&quot; or run .\build.ps1 (from the exporter folder)." />
+  </Target>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

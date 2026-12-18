@@ -16,7 +16,7 @@ TIA Portal project (.ap19)
 ## Requirements
 
 - Python 3.8 or newer for `tia2md.py`, `tia_gui.py` (tkinter) and `tia_menu.py`.
-- To export from a real project: Windows with TIA Portal V19 and TIA Openness, plus the .NET Framework 4.8 toolchain to build `exporter/`.
+- To export from a real project: Windows with TIA Portal V19 and TIA Openness, plus the .NET Framework 4.8 toolchain to build `exporter/`. On Windows, `.\exporter\build.ps1` is the one-shot build.
 - To just try the converter: nothing else. `samples/input/` is a small synthetic export.
 
 ## Quick start
@@ -325,7 +325,7 @@ The window starts `TiaExport.exe` and `python tia2md.py convert` as subprocesses
 TiaExport and tia2md have been tested against TIA Portal V19 Openness exports covering LAD, FBD, SCL, STL, DBs, UDTs, tag tables and hardware configuration. The files under `samples/` are synthetic.
 
 - **tia2md:** 42 unit tests in `tests/test_tia2md.py` on synthetic Openness-shaped XML (STL cases follow the observed TIA Portal V19 Openness XML format, including a mixed LAD/SCL/STL block; catalog depth/array/row-cap tests; technology-object parse and typo-root tests). The full suite (`python3 -m unittest discover -s tests`) is 97 tests including SQLite, lean Markdown, the menu and GUI. Some STL operand forms (indirect access, constants, and a few guessed mnemonics) stay UNVERIFIED; the source XML stays authoritative. See the STL notes above.
-- **TiaExport:** tested against TIA Portal V19 with Siemens.Engineering.dll. On Windows, build with `dotnet build -c Release` against that DLL. The Linux `compile-check/` stub is a syntax check only. See `exporter/README.md`.
+- **TiaExport:** tested against TIA Portal V19 with Siemens.Engineering.dll. On Windows, the primary build is `.\exporter\build.ps1`. The manual command, from `exporter/`, is `dotnet build -c Release`. The Linux `compile-check/` stub is a syntax check only (output under `exporter/bin/stub/`). See `exporter/README.md`.
 - **run_pipeline.ps1:** untested.
 
 After an export, check `export_log.json`, `manifest.warnings`, `skipped_files`, `unresolved_references` and `hardware_unassigned_devices`.

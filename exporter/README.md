@@ -8,9 +8,9 @@ TiaExport is a .NET Framework 4.8 console app. It exports a TIA Portal V19 proje
 
 > **Status: tested against TIA Portal V19 Openness.** TiaExport has been run on TIA Portal V19, and tia2md has converted those exports. Coverage includes LAD, FBD, SCL, STL, DBs, UDTs, tag tables and hardware configuration.
 >
-> On Windows, build with plain `dotnet build -c Release`. That build uses the installed TIA Portal V19 `Siemens.Engineering.dll`. If `bin/` or `obj/` was produced by a stub build, delete both directories first. Do not pass `-p:UseOpennessStub=true` on Windows.
+> On Windows, the one-shot build is `.\build.ps1` in this folder (from the repo root, `.\exporter\build.ps1`). It locates the V19 PublicAPI, cleans `bin/` and `obj/`, builds Release against the real `Siemens.Engineering.dll`, and checks the exe. The manual command `dotnet build -c Release` still works. Do not pass `-p:UseOpennessStub=true` on Windows: the build fails on purpose.
 >
-> `-p:UseOpennessStub=true` is strictly a Linux syntax check. It produces a fake `Siemens.Engineering.dll` from `compile-check/`. Never run that flag on Windows and never ship the fake DLL. A stub compile only shows that the C# matches the members the stub declares.
+> `-p:UseOpennessStub=true` is a Linux/macOS syntax check. Stub builds write only to `bin/stub/` and `obj/stub/` (for example `bin/stub/Release/`). They do not create or overwrite `bin/Release/`. The flag produces a fake `Siemens.Engineering.dll` from `compile-check/`. Never ship the fake DLL. A stub compile only shows that the C# matches the members the stub declares.
 >
 > Some call shapes in `src/` are still marked `UNVERIFIED` and are listed below. Run the exporter on a copy of the project. If GenerateSource misbehaves, pass `--no-sources`. Check `export_log.json` afterwards.
 
@@ -86,13 +86,18 @@ The first time `TiaExport.exe` attaches to or starts TIA Portal, TIA shows an **
 
 ```bat
 cd exporter
+.\build.ps1
+REM PublicAPI not in the default location:
+.\build.ps1 -TiaPublicApiDir "D:\Program Files\Siemens\Automation\Portal V19\PublicAPI\V19"
+REM manual build (does not locate the API, clean bin/obj, or verify the exe):
 dotnet build -c Release
-REM or open TiaExport.csproj in Visual Studio and build Release|x64
-REM non-default install location:
 dotnet build -c Release -p:TiaPublicApiDir="D:\Program Files\Siemens\Automation\Portal V19\PublicAPI\V19"
+REM or open TiaExport.csproj in Visual Studio and build Release|x64
 ```
 
-On Windows the command above uses the real TIA Portal V19 `Siemens.Engineering.dll`. If a stub build (`-p:UseOpennessStub=true`) was ever run in this folder, delete `bin/` and `obj/` first, then run `dotnet build -c Release` again. Do not pass `-p:UseOpennessStub=true` on Windows. That flag is a Linux-only syntax check, builds a fake `Siemens.Engineering.dll`, and must never be shipped.
+`.\build.ps1` is the primary Windows build (from the repo root, `.\exporter\build.ps1`). It resolves the V19 PublicAPI directory (`-TiaPublicApiDir` if passed, otherwise `C:\Program Files\Siemens\Automation\Portal V19\PublicAPI\V19`, otherwise the TIAP19 registry `Path` plus `PublicAPI\V19`), and it accepts a directory only when `Siemens.Engineering.dll` is in it. It refuses to run off Windows or when `dotnet` is not on PATH. It deletes stale `bin`, `obj`, `compile-check\bin` and `compile-check\obj` under this folder, then runs `dotnet build -c Release -p:TiaPublicApiDir=<resolved>`. It never passes `UseOpennessStub`. Afterwards it checks that `bin\<Configuration>\TiaExport.exe` exists (Release by default), that `Siemens.Engineering.dll` was not copied beside it, and that the exe metadata does not reference the stub-only base class `Siemens.Engineering.EngineeringObject` (a plain text search cannot tell it apart from the real interface `IEngineeringObject`). If that check fails, `build.ps1` deletes the exe and exits non-zero.
+
+`dotnet build -c Release` is the manual command and uses the same real TIA Portal V19 `Siemens.Engineering.dll`. Do not pass `-p:UseOpennessStub=true` on Windows. That flag is a Linux/macOS syntax check, the build fails on Windows, and a stub build writes only under `bin/stub/` and `obj/stub/` (for example `bin/stub/Release/`). An older stub build may have left files in `bin/` or `obj/`; `.\build.ps1` deletes those before it compiles.
 
 `Siemens.Engineering.dll` is referenced with `Private=false`, so it is **not** copied next to the exe.
 
@@ -152,12 +157,14 @@ TiaExport has been run against TIA Portal V19. Each row below was still written 
 
 ## compile-check/ (Linux syntax check only)
 
-Do not run this on Windows. Do not ship anything it produces.
+Do not run this on Windows. `UseOpennessStub=true` fails the build when `OS` is `Windows_NT`. Do not ship anything it produces.
 
 ```bash
 dotnet build TiaExport.csproj -c Release -p:UseOpennessStub=true -warnaserror
 ```
 
-`-p:UseOpennessStub=true` is strictly for a Linux syntax check. It builds a **fake** `Siemens.Engineering.dll` from `compile-check/AssumedOpennessApi.cs` and compiles the exporter against that fake assembly. The fake DLL does nothing. Never run this flag on Windows, and never ship or load the fake DLL.
+Stub builds write only to `exporter/bin/stub/` and `exporter/obj/stub/` (for example `bin/stub/Release/TiaExport.exe`). They do not create or overwrite `bin/Release/`, `compile-check/bin`, or `compile-check/obj`.
 
-On Windows, build with plain `dotnet build -c Release` against the real TIA Portal V19 `Siemens.Engineering.dll`. If `bin/` or `obj/` contains output from a stub build, delete both directories before that Release build. A missing member then shows up as a compile error against the real assembly.
+`-p:UseOpennessStub=true` is strictly for a Linux/macOS syntax check. It builds a **fake** `Siemens.Engineering.dll` from `compile-check/AssumedOpennessApi.cs` and compiles the exporter against that fake assembly. The fake DLL does nothing. Never run this flag on Windows (the build errors), and never ship or load the fake DLL.
+
+On Windows, run `.\build.ps1` (or `dotnet build -c Release`) against the real TIA Portal V19 `Siemens.Engineering.dll`. A missing member then shows up as a compile error against the real assembly.
